@@ -28,7 +28,7 @@ modules:
     requires:
       - name: incident-management-auth
       - name: incident-management-db
-      - name: incident-management-destination
+      - name: incident-management-dest-srv
 
   - name: incident-management-db-deployer
     type: hdb
@@ -37,21 +37,6 @@ modules:
       buildpack: nodejs_buildpack
     requires:
       - name: incident-management-db
-
-  - name: incident-management-app-deployer
-    type: com.sap.application.content
-    path: .
-    requires:
-      - name: incident-management-html5-repo-host
-        parameters:
-          content-target: true
-    build-parameters:
-      build-result: resources/
-      requires:
-        - name: nsincidents
-          artifacts:
-            - nsincidents.zip
-          target-path: resources/
 
   - name: nsincidents
     type: html5
@@ -65,7 +50,23 @@ modules:
       supported-platforms:
         []
 
-  - name: incident-management-destinations
+  - name: incident-management-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: incident-management-html5-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources/
+      requires:
+        - name: nsincidents
+          artifacts:
+            - nsincidents.zip
+          target-path: resources/
+ 
+
+  - name: incident-management-dest-content
     type: com.sap.application.content
     requires:
       - name: incident-management-auth
@@ -77,7 +78,7 @@ modules:
           service-key:
             name: incident-management-html5-repo-host-key
       - name: srv-api
-      - name: incident-management-destination
+      - name: incident-management-dest-srv
         parameters:
           content-target: true
     build-parameters:
@@ -85,10 +86,10 @@ modules:
     parameters:
       content:
         instance:
-          existing_destinations_policy: update
+          existing_destinations_policy: ignore
           destinations:
             - Name: incident-management-html5-repository
-              ServiceInstanceName: incident-management-html5-repo-host
+              ServiceInstanceName: incident-management-html5-srv
               ServiceKeyName: incident-management-html5-repo-host-key
               sap.cloud.service: incidentmanagement.service
             - Name: incident-management-auth
@@ -112,11 +113,12 @@ resources:
     parameters:
       service: hana
       service-plan: hdi-shared
-  - name: incident-management-destination
+  - name: incident-management-dest-srv
     type: org.cloudfoundry.managed-service
     parameters:
       service: destination
       service-plan: lite
+      service-name: incident-management-dest-srv
       config:
         HTML5Runtime_enabled: true
         init_data:
@@ -125,7 +127,7 @@ resources:
             destinations:
               - Name: incident-management-srv-api
                 URL: ~{srv-api/srv-url}
-                Authentication: OAuth2UserTokenExchange
+                Authentication: NoAuthentication
                 Type: HTTP
                 ProxyType: Internet
                 HTML5.ForwardAuthToken: true
@@ -148,4 +150,4 @@ resources:
     parameters:
       service: html5-apps-repo
       service-plan: app-host
-      service-name: incident-management-html5-repo-host
+      service-name: incident-management-html5-srv
