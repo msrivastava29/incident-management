@@ -1,4 +1,5 @@
 {
+  "xsappname": "incident-management",
   "scopes": [
     {
       "name": "$XSAPPNAME.support",

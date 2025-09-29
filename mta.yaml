@@ -106,7 +106,7 @@ resources:
       service-plan: application
       path: ./xs-security.json
       config:
-        xsappname: incident-management-${org}-${space}
+        xsappname: incident-management
         tenant-mode: dedicated
   - name: incident-management-db
     type: com.sap.xs.hdi-container
@@ -125,7 +125,7 @@ resources:
           instance:
             existing_destinations_policy: update
             destinations:
-              - Name: incident-management-srv-api
+              - Name: srv-api
                 URL: ~{srv-api/srv-url}
                 Authentication: NoAuthentication
                 Type: HTTP
