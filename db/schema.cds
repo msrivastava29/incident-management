@@ -6,7 +6,8 @@ namespace sap.capire.incidents;
 */
 entity Incidents : cuid, managed {  
 customer     : Association to Customers;
-title        : String  @title : 'Title';
+supplierId : String;
+title        : String  @title : 'title';
 urgency        : Association to Urgency default 'M';
 status         : Association to Status default 'N';
 conversation  : Composition of many {

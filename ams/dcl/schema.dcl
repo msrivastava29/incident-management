@@ -4,5 +4,9 @@
 // ----------------------------------HEADER_END------------------------------------------------
 
 SCHEMA {
-
-}
+       supplierId: String,
+     $user: {
+        supplierid: String,
+        supplierids :String[]
+     }
+    }

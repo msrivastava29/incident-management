@@ -1,32 +1,26 @@
 {
   "xsappname": "incident-management",
-  "scopes": [
+  "tenant-mode": "dedicated",
+  "attributes": [
     {
-      "name": "$XSAPPNAME.support",
-      "description": "support"
+      "name": "supplierid",
+      "description": "supplierid",
+      "valueTypeFormat": "string"
     },
     {
-      "name": "$XSAPPNAME.admin",
-      "description": "admin"
+      "name": "supplierids",
+      "description": "supplierids"
     }
   ],
-  "attributes": [],
-  "role-templates": [
-    {
-      "name": "support",
-      "description": "generated",
-      "scope-references": [
-        "$XSAPPNAME.support"
-      ],
-      "attribute-references": []
-    },
-    {
-      "name": "admin",
-      "description": "generated",
-      "scope-references": [
-        "$XSAPPNAME.admin"
-      ],
-      "attribute-references": []
-    }
-  ]
+  "role-templates": [],
+  "foreign-scope-references": [
+    "user_attributes"
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.hana.ondemand.com/**",
+      "http://localhost:5000/login/callback"
+    ]
+  },
+  "xsenableasyncservice": "true"
 }

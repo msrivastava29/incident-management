@@ -34,30 +34,16 @@
   ],
   "cds": {
     "requires": {
-      "[development]": {
-        "auth": {
-          "kind": "mocked",
-          "users": {
-            "alice": {
-              "roles": [
-                "support"
-              ]
-            },
-            "bob": {
-              "roles": [
-                "support"
-              ]
-            }
-          }
-        }
-      },
       "[production]": {
         "auth": "ias",
         "db": "hana"
       },
       "destinations": true,
       "html5-runtime": true,
-      "workzone": true
+      "workzone": true,
+      "auth": {
+        "kind": "ias"
+      }
     }
   }
 }

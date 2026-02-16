@@ -56,6 +56,11 @@ annotate service.Incidents with @(
         },
         {
             $Type : 'UI.DataField',
+            Value : supplierId,
+            Label : 'Supplier ID',
+        },
+        {
+            $Type : 'UI.DataField',
             Value : status.descr,
             Label : '{i18n>Status}',
             Criticality : status.criticality,
